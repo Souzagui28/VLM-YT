@@ -11,6 +11,16 @@ wheels/
 
 # Notes
 notes.txt
+notes2.txt
+CLAUDE.md
 
-# Data
+
+# Data and outputs
 data/
+results/
+
+# IDE
+.vscode/
+
+# Environment
+.env
