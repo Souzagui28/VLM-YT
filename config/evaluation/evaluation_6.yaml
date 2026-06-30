@@ -1,0 +1,45 @@
+EXPERIMENT:
+  name: 'lebron_text_image_adjusted'
+  description: "Exploratório"
+  tags: ["text+thumbnail"]
+
+DATA_ARGS:
+  data_path: 'data/LeBron_James_block_Game_7_Finals_2016/LeBron_James_block_Game_7_Finals_2016_clean.csv'
+  max_n: Null
+  num_batch: 6
+  modality: 'text+image'
+  
+METRICS_ARGS:
+  use_confusion_matrix: 1
+  use_wilson_score: 1
+  y_true_path: 'data/LeBron_James_block_Game_7_Finals_2016/LeBron_James_block_Game_7_Finals_2016_annotated_clean.csv'
+
+PROMPT_ARGS:
+  PROMPT_TEMPLATE: |
+    A positive video is amateur footage recorded by a spectator physically present at a live sports event, capturing the event as it happens (e.g. filmed from the stands with a phone).
+    The following are NOT positive, even when they are about sports or user-generated content:
+    - discussions, reactions, analysis, commentary, documentaries
+    - interviews or studio shows
+    - official broadcasts or professional footage
+    - video game footage
+    - highly edited videos (graphics, overlays, title cards)
+
+    After analise the metadata and the thumbnail
+    Answer 'yes' if it does indicate a positive video else answer 'no' 
+
+    Video title: {title}
+    Video description: {video_description}
+  
+  SYSTEM_ROLE_PROMPT_TEMPLATE: |
+    You are a helpful assistant searching for user generated videos related to sport events from youtube.
+
+MODEL_ARGS:
+  model_name: 'Qwen/Qwen2.5-VL-3B-Instruct'
+  temperature: 0
+  attn_implementation: "flash_attention_2"
+  device_map: "auto"
+  paddin_side: "left"
+  max_new_tokens: 128
+  torch_dtype: "torch.bfloat16"
+  
+

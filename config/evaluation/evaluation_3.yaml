@@ -1,0 +1,38 @@
+EXPERIMENT:
+  name: 'neymar_text_image_cot'
+  description: "Exploratório"
+  tags: ["text+image"]
+
+DATA_ARGS:
+  data_path: 'data/neymar_visao_torcida/neymar_visao_torcida.csv'
+  max_n: 30
+  num_batch: 6
+  modality: 'text+image'
+  
+METRICS_ARGS:
+  use_confusion_matrix: 1
+  use_wilson_score: 0
+  y_true_path: 'data/neymar_visao_torcida/indicates_ugv/indicates_ugv_ground_truth.csv'
+
+PROMPT_ARGS:
+  PROMPT_TEMPLATE: |
+    Video title: {title}
+    Video description: {video_description}
+    After analise the metadata and the thumbnail
+    Answer 'no' if the video is clearly not related to sports and not recorded from the stands 
+    else answer 'yes' 
+    Then explain your reasoning
+  
+  SYSTEM_ROLE_PROMPT_TEMPLATE: |
+    You are a helpful assistant searching for user generated videos related to sport events from youtube.
+
+MODEL_ARGS:
+  model_name: 'Qwen/Qwen2.5-VL-3B-Instruct'
+  temperature: 0
+  attn_implementation: "flash_attention_2"
+  device_map: "auto"
+  paddin_side: "left"
+  max_new_tokens: 500
+  torch_dtype: "torch.bfloat16"
+  
+

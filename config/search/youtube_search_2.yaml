@@ -1,0 +1,6 @@
+folder_name: "Teste"
+SEARCH_ARGS:
+  query: "LeBron James block Game 7 Finals 2016"
+  max_results: 60
+  publishedBefore: Null 
+  publishedAfter: "2016-01-01T00:00:00Z"
