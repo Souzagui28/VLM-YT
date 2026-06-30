@@ -1,0 +1,7 @@
+from src import transform
+
+
+ARQUIVO_ENTRADA = 'data/LeBron_James_block_Game_7_Finals_2016/LeBron_James_block_Game_7_Finals_2016.csv'
+ARQUIVO_ANOTACAO = 'data/LeBron_James_block_Game_7_Finals_2016/LeBron_James_block_Game_7_Finals_2016_annotated.csv'
+
+transform.clean_not_available_videos(ARQUIVO_ENTRADA, ARQUIVO_ANOTACAO)
